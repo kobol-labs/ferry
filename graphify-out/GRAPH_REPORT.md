@@ -1,7 +1,7 @@
 # Graph Report - ferry  (2026-12-09)
 
 ## Corpus Check
-- 45 files · ~65,816 words
+- 45 files · ~65,832 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 2, .toml 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2f4ca52a`
+- Built from commit: `a3440468`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -68,14 +68,14 @@
 ## Surprising Connections (you probably didn't know these)
 - `test_zero_allocation_char_counting_parity()` --calls--> `count_message_chars()`  [INFERRED]
   tests/condenser_invariants.rs → src/condenser/stats.rs
+- `test_compute_prefix_hash_multibyte_utf8_at_8192_boundary_no_panic()` --calls--> `compute_prefix_hash()`  [INFERRED]
+  tests/issue_14_router_affinity_test.rs → src/affinity.rs
+- `test_compute_prefix_hash_and_orchestrator_multipart_array_content()` --calls--> `compute_prefix_hash()`  [INFERRED]
+  tests/issue_14_router_affinity_test.rs → src/affinity.rs
 - `test_ac4_suppress_base64_and_hex_blobs_exact_behavior_and_minimal_allocations()` --calls--> `suppress_base64_and_hex_blobs()`  [INFERRED]
   tests/issue_16_condenser_perf_test.rs → src/condenser/whitespace.rs
 - `test_ac4_estimated_json_len_zero_allocation_and_exact_parity()` --calls--> `estimate_tokens_from_chars()`  [INFERRED]
   tests/issue_16_condenser_perf_test.rs → src/condenser/stats.rs
-- `test_signal_aware_truncation_preserves_middle_error()` --calls--> `truncate_tool_content_smart()`  [INFERRED]
-  tests/condenser_invariants.rs → src/condenser/truncation.rs
-- `test_compute_prefix_hash_and_orchestrator_multipart_array_content()` --calls--> `compute_prefix_hash()`  [INFERRED]
-  tests/issue_14_router_affinity_test.rs → src/affinity.rs
 
 ## Import Cycles
 - None detected.
@@ -203,7 +203,7 @@ Cohesion: 0.10
 Nodes (14): apply_cors_headers(), constant_time_eq(), CORS_ALLOW_HEADERS, CORS_ALLOW_METHODS, CORS_EXPOSE_HEADERS, extract_inbound_api_key(), is_authorized(), is_loopback_bind() (+6 more)
 
 ## Knowledge Gaps
-- **20 isolated node(s):** `ferry`, `EventBoundary`, `AfterSingleNewline`, `AfterFirstCr`, `AfterNewlineCr` (+15 more)
+- **20 isolated node(s):** `EventBoundary`, `AfterSingleNewline`, `AfterFirstCr`, `AfterNewlineCr`, `MidLine` (+15 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 285 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **12 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -214,7 +214,7 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.104) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `SessionAffinityTracker` (e.g. with `main.rs` and `UpstreamClient`) actually correct?**
   _`SessionAffinityTracker` has 4 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `ferry`, `EventBoundary`, `AfterSingleNewline` to the rest of the system?**
+- **What connects `EventBoundary`, `AfterSingleNewline`, `AfterFirstCr` to the rest of the system?**
   _20 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `whitespace.rs` be split into smaller, more focused modules?**
   _Cohesion score 0.14761904761904762 - nodes in this community are weakly interconnected._

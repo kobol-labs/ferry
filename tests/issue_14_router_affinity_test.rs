@@ -661,6 +661,7 @@ async fn test_4mib_payload_accepted_and_condensed_by_ferry_router() {
         .expect("Failed to spawn ferry binary");
     let _guard = ChildGuard(child);
 
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     let client = reqwest::Client::new();
     let health_url = format!("http://{}/health", ferry_addr);
     let mut ready = false;

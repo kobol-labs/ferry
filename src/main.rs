@@ -1223,6 +1223,7 @@ mod tests {
             ]
         });
 
+        let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
         let http_client = reqwest::Client::new();
         let resp = http_client
             .post(format!("http://{}/v1/chat/completions", ferry_addr))
@@ -1701,6 +1702,7 @@ mod tests {
             let _ = axum::serve(listener, app).await;
         });
 
+        let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
         let client = reqwest::Client::new();
 
         // 1. /health remains unauthenticated
@@ -1879,6 +1881,7 @@ mod tests {
             let _ = axum::serve(listener, app).await;
         });
 
+        let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
         let client = reqwest::Client::new();
 
         let models = client
