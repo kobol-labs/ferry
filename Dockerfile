@@ -1,6 +1,6 @@
 # Stage 1: Build binary
 FROM rust:alpine AS builder
-RUN apk add --no-cache musl-dev
+RUN apk add --no-cache musl-dev cmake
 WORKDIR /app
 COPY Cargo.toml Cargo.lock ./
 COPY src ./src

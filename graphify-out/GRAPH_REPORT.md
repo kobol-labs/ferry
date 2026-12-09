@@ -1,17 +1,17 @@
-# Graph Report - ferry  (2026-11-22)
+# Graph Report - ferry  (2026-12-09)
 
 ## Corpus Check
-- 45 files · ~65,765 words
+- 45 files · ~65,816 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 2, .toml 2)
 
 ## Summary
-- 894 nodes · 1742 edges · 43 communities (29 shown, 14 thin omitted)
-- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 133 edges (avg confidence: 0.78)
+- 889 nodes · 1738 edges · 42 communities (30 shown, 12 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 133 edges (avg confidence: 0.79)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9103ee8c`
+- Built from commit: `2f4ca52a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,6 +19,7 @@
 - whitespace.rs
 - MetricsTracker
 - condenser.rs
+- condenser_invariants.rs
 - upstream.rs
 - Router
 - with
@@ -29,16 +30,18 @@
 - TestFerryCleanerDirect
 - steps
 - count_message_chars
-- .condense
+- issue_15_sse_cache_test.rs
 - condenser/mod.rs
 - is_hard_logic_turn
 - antigravity/ferry_cleaner.py
-- LocalToolInspection
+- cache.rs
 - issue_17_telemetry_config_test.rs
 - hardware.rs
 - issue_16_condenser_perf_test.rs
 - graphify
 - ferry
+- issue_14_router_affinity_test.rs
+- CountingAlloc
 - truncate_tool_content_smart
 - code.rs
 - directory.rs
@@ -63,10 +66,10 @@
 10. `AppState` - 18 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `test_ac4_suppress_base64_and_hex_blobs_exact_behavior_and_minimal_allocations()` --calls--> `suppress_base64_and_hex_blobs()`  [INFERRED]
-  tests/issue_16_condenser_perf_test.rs → src/condenser/whitespace.rs
 - `test_zero_allocation_char_counting_parity()` --calls--> `count_message_chars()`  [INFERRED]
   tests/condenser_invariants.rs → src/condenser/stats.rs
+- `test_ac4_suppress_base64_and_hex_blobs_exact_behavior_and_minimal_allocations()` --calls--> `suppress_base64_and_hex_blobs()`  [INFERRED]
+  tests/issue_16_condenser_perf_test.rs → src/condenser/whitespace.rs
 - `test_ac4_estimated_json_len_zero_allocation_and_exact_parity()` --calls--> `estimate_tokens_from_chars()`  [INFERRED]
   tests/issue_16_condenser_perf_test.rs → src/condenser/stats.rs
 - `test_signal_aware_truncation_preserves_middle_error()` --calls--> `truncate_tool_content_smart()`  [INFERRED]
@@ -77,11 +80,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (43 total, 14 thin omitted)
+## Communities (42 total, 12 thin omitted)
 
 ### Community 0 - "whitespace.rs"
-Cohesion: 0.13
-Nodes (16): ContextCondenser, test_clean_tool_text_json_minification(), test_collapse_excess_whitespace(), test_deduplicate_consecutive_lines_safe_for_code(), test_protected_code_blocks_segmentation(), test_strip_ansi_codes(), test_strip_progress_artifacts(), test_suppress_base64_and_hex_blobs() (+8 more)
+Cohesion: 0.15
+Nodes (14): ContextCondenser, test_collapse_excess_whitespace(), test_deduplicate_consecutive_lines_safe_for_code(), test_strip_ansi_codes(), test_strip_progress_artifacts(), test_suppress_base64_and_hex_blobs(), CondensationStats, collapse_excess_whitespace() (+6 more)
 
 ### Community 1 - "MetricsTracker"
 Cohesion: 0.05
@@ -92,12 +95,12 @@ Cohesion: 0.07
 Nodes (42): CondenserConfig, default_compact_keep_recent_turns(), default_compact_threshold_tokens(), default_condensation_enabled(), default_deduplicate_lines(), default_drop_historical_reasoning(), default_fold_repeated_tool_failures(), default_head_lines() (+34 more)
 
 ### Community 4 - "upstream.rs"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (21): coerce_xml_param_value(), declared_param_type(), DONE_SSE_CHUNK, extract_assistant_content_str(), extract_declared_tools(), inspect_and_repair_local_tool_response(), is_valid_tool_identifier(), KEEPALIVE_SSE_CHUNK (+13 more)
 
 ### Community 5 - "Router"
-Cohesion: 0.08
-Nodes (29): COGNITIVE_TOOL_CONTEXT_KEYWORDS, detect_orchestrator(), estimated_json_len(), extract_message_text(), get_last_tool_args(), get_last_tool_name(), HARD_LOGIC_DIAGNOSTIC_SIGNALS, HARD_LOGIC_USER_KEYWORDS (+21 more)
+Cohesion: 0.14
+Nodes (23): COGNITIVE_TOOL_CONTEXT_KEYWORDS, detect_orchestrator(), estimated_json_len(), extract_message_text(), get_last_tool_args(), get_last_tool_name(), HARD_LOGIC_DIAGNOSTIC_SIGNALS, HARD_LOGIC_USER_KEYWORDS (+15 more)
 
 ### Community 6 - "with"
 Cohesion: 0.06
@@ -105,7 +108,7 @@ Nodes (33): permissions, runs-on, steps, env, IMAGE_NAME, REGISTRY, jobs, build-
 
 ### Community 7 - "SessionAffinityTracker"
 Cohesion: 0.06
-Nodes (31): AffinityType, NewSlot, PrefixHit, SessionHit, compute_prefix_hash(), SessionAffinityTracker, SessionEntry, test_affinity_stickiness_and_slot_reuse() (+23 more)
+Nodes (32): AffinityType, NewSlot, PrefixHit, SessionHit, compute_prefix_hash(), SessionAffinityTracker, SessionEntry, test_affinity_stickiness_and_slot_reuse() (+24 more)
 
 ### Community 8 - "⛴️ Ferry"
 Cohesion: 0.07
@@ -116,24 +119,24 @@ Cohesion: 0.06
 Nodes (28): _clean_text_chunk(), collapse_excess_whitespace(), condense_output(), deduplicate_consecutive_lines(), is_base64_or_hex_payload(), is_directory_listing_line(), prune_git_diff_lockfiles(), segment_markdown_code_blocks() (+20 more)
 
 ### Community 10 - "main.rs"
-Cohesion: 0.06
-Nodes (32): AppState, auth_middleware(), build_router(), chat_completions_handler(), cors_middleware(), cors_options_handler(), embeddings_handler(), extract_session_id() (+24 more)
+Cohesion: 0.16
+Nodes (22): AppState, auth_middleware(), build_router(), chat_completions_handler(), cors_middleware(), cors_options_handler(), embeddings_handler(), extract_session_id() (+14 more)
 
 ### Community 12 - "steps"
 Cohesion: 0.10
 Nodes (22): jobs, test-python, test-rust, name, on, pull_request, push, permissions (+14 more)
 
 ### Community 13 - "count_message_chars"
-Cohesion: 0.27
-Nodes (8): test_repeated_rolling_compaction_merges_checkpoints_cleanly(), test_rolling_context_compaction_preserves_security_entities(), test_rolling_context_compaction_preserves_system_and_recent(), count_message_chars(), estimate_message_tokens(), estimate_tokens_from_chars(), RollingCompactionStats, test_zero_allocation_char_counting_parity()
+Cohesion: 0.52
+Nodes (4): count_message_chars(), estimate_message_tokens(), estimate_tokens_from_chars(), RollingCompactionStats
 
-### Community 14 - ".condense"
-Cohesion: 0.25
-Nodes (9): extract_tool_output_text(), is_diagnostic_tool_failure(), test_adaptive_squeeze_preserves_parallel_tail_turn_and_squeezes_output_and_array_content(), test_condenser_dual_key_support(), test_emergency_compact_to_fit_responses_api_and_anthropic_tool_pairs(), test_historical_tool_truncation_preserves_missing_constraint_ledger_anchors(), test_loop_nudge_preserves_json_minification_and_suffix_in_condense(), test_loop_nudge_preserves_lockfile_diff_pruning_and_suffix_in_condense() (+1 more)
+### Community 14 - "issue_15_sse_cache_test.rs"
+Cohesion: 0.11
+Nodes (5): make_local_decision(), test_local_streaming_tcp_split_chunks_over_real_socket(), test_response_cache_route_constraints_all_fields_and_upstream_error_truncation_bypass(), test_streaming_local_500_and_connect_error_respect_local_only_and_400_passthrough(), test_streaming_local_500_fails_over_to_cloud_when_not_local_only()
 
 ### Community 15 - "condenser/mod.rs"
-Cohesion: 0.17
-Nodes (18): align_tool_outputs(), append_nudge_to_tool_message(), extract_preceding_tool_calls(), LOOP_GUARD_MARKER, LOOP_GUARD_SUFFIX, normalize_tool_arguments(), nudge_repeated_tool_failure(), ParsedToolCall (+10 more)
+Cohesion: 0.11
+Nodes (32): align_tool_outputs(), append_nudge_to_tool_message(), extract_preceding_tool_calls(), extract_tool_output_text(), is_diagnostic_tool_failure(), LOOP_GUARD_MARKER, LOOP_GUARD_SUFFIX, normalize_tool_arguments() (+24 more)
 
 ### Community 16 - "is_hard_logic_turn"
 Cohesion: 0.19
@@ -143,12 +146,12 @@ Nodes (7): extract_message_text(), get_last_tool_name(), has_real_diagnostic_sig
 Cohesion: 0.06
 Nodes (9): _load_module_from_path(), test_cleaner_deduplicated_not_symlink_and_under_500_loc(), test_early_stdout_stderr_close_does_not_sigterm_child(), test_hook_json_roundtrip_both_entrypoints(), test_no_pythonpath_or_cwd_namespace_shadowing(), test_process_group_killed_on_sigterm(), test_streaming_incremental_utf8_and_partial_line_buffering(), test_streaming_mode_records_actual_saved_chars() (+1 more)
 
-### Community 18 - "LocalToolInspection"
-Cohesion: 0.50
-Nodes (4): LocalToolInspection, FailoverRequired, Repaired, ValidUnchanged
+### Community 18 - "cache.rs"
+Cohesion: 0.18
+Nodes (5): CachedResponse, hash_json_value(), ResponseCache, test_cache_key_isolates_all_response_shaping_fields(), test_expired_entries_excluded_from_len_and_evicted_on_get()
 
 ### Community 19 - "issue_17_telemetry_config_test.rs"
-Cohesion: 0.19
+Cohesion: 0.24
 Nodes (4): repo_root(), test_config_hygiene_no_dead_keys_no_lan_secrets_and_dockerfile_locked(), test_grafana_dashboard_valid_json_and_offload_query(), test_issue_32_env_overrides_routing_condenser_and_grafana_4_slots()
 
 ### Community 20 - "hardware.rs"
@@ -156,8 +159,12 @@ Cohesion: 0.14
 Nodes (22): CloudConfig, default_adaptive_squeeze_ratio(), default_adaptive_squeezing(), default_bind(), default_circuit_breaker_threshold(), default_cloud_base(), default_cloud_model(), default_cloud_name() (+14 more)
 
 ### Community 21 - "issue_16_condenser_perf_test.rs"
-Cohesion: 0.10
-Nodes (8): ChildGuard, count_allocations(), CountingAlloc, GLOBAL_ALLOC, test_ac3_x_ferry_condense_false_and_cloud_target_exemptions(), test_ac3_x_ferry_condense_false_bypasses_adaptive_squeeze(), test_ac4_estimated_json_len_zero_allocation_and_exact_parity(), test_ac4_suppress_base64_and_hex_blobs_exact_behavior_and_minimal_allocations()
+Cohesion: 0.13
+Nodes (6): ChildGuard, count_allocations(), test_ac3_x_ferry_condense_false_and_cloud_target_exemptions(), test_ac3_x_ferry_condense_false_bypasses_adaptive_squeeze(), test_ac4_estimated_json_len_zero_allocation_and_exact_parity(), test_ac4_suppress_base64_and_hex_blobs_exact_behavior_and_minimal_allocations()
+
+### Community 26 - "issue_14_router_affinity_test.rs"
+Cohesion: 0.14
+Nodes (5): ChildGuard, test_4mib_payload_accepted_and_condensed_by_ferry_router(), test_cloud_429_emergency_eviction_releases_slot_on_kv_budget_failure(), test_cloud_429_respects_slot_limits_and_never_ping_pongs_back_to_cloud(), test_local_only_never_calls_cloud_on_500_or_connection_refused()
 
 ### Community 31 - "truncate_tool_content_smart"
 Cohesion: 0.23
@@ -176,12 +183,12 @@ Cohesion: 0.32
 Nodes (5): RouteDecision, normalize_wire_format(), ResponseMeta, test_cloud_transport_error_and_http_429_trigger_inflight_local_rescue_with_failover_headers(), UpstreamClient
 
 ### Community 35 - "Value"
-Cohesion: 0.30
+Cohesion: 0.29
 Nodes (12): collect_call_ids_from_msg(), collect_output_call_ids(), extract_tool_output_id(), find_preserved_tail_start(), is_compact_tool_call(), is_compact_tool_output(), is_rolling_checkpoint_message(), is_tool_output_message() (+4 more)
 
 ### Community 36 - "SseFrameTracker"
-Cohesion: 0.19
-Nodes (7): format_sse_error_frame(), is_pure_sse_comment_chunk(), looks_like_json_value_tail(), SseFrameTracker, test_transform_strata_chunk_comment(), transform_strata_chunk(), test_sse_error_frame_escapes_multiline_quotes_and_backslashes()
+Cohesion: 0.18
+Nodes (11): format_sse_error_frame(), is_pure_sse_comment_chunk(), LocalToolInspection, FailoverRequired, Repaired, ValidUnchanged, looks_like_json_value_tail(), SseFrameTracker (+3 more)
 
 ### Community 37 - "TargetProvider"
 Cohesion: 0.67
@@ -192,27 +199,27 @@ Cohesion: 0.33
 Nodes (6): SseScanState, AfterFirstCr, AfterNewlineCr, AfterSingleNewline, EventBoundary, MidLine
 
 ### Community 48 - "issue_37_security_auth_cors_test.rs"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (14): apply_cors_headers(), constant_time_eq(), CORS_ALLOW_HEADERS, CORS_ALLOW_METHODS, CORS_EXPOSE_HEADERS, extract_inbound_api_key(), is_authorized(), is_loopback_bind() (+6 more)
 
 ## Knowledge Gaps
-- **20 isolated node(s):** `EventBoundary`, `AfterSingleNewline`, `AfterFirstCr`, `AfterNewlineCr`, `MidLine` (+15 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 289 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **14 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **20 isolated node(s):** `ferry`, `EventBoundary`, `AfterSingleNewline`, `AfterFirstCr`, `AfterNewlineCr` (+15 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 285 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **12 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Config` connect `condenser.rs` to `.forward_chat_with_cloud_fallback`, `upstream.rs`, `Router`, `SessionAffinityTracker`, `main.rs`, `hardware.rs`?**
-  _High betweenness centrality (0.103) - this node is a cross-community bridge._
+- **Why does `Config` connect `condenser.rs` to `.forward_chat_with_cloud_fallback`, `upstream.rs`, `SessionAffinityTracker`, `main.rs`, `hardware.rs`?**
+  _High betweenness centrality (0.104) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `SessionAffinityTracker` (e.g. with `main.rs` and `UpstreamClient`) actually correct?**
   _`SessionAffinityTracker` has 4 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `EventBoundary`, `AfterSingleNewline`, `AfterFirstCr` to the rest of the system?**
+- **What connects `ferry`, `EventBoundary`, `AfterSingleNewline` to the rest of the system?**
   _20 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `whitespace.rs` be split into smaller, more focused modules?**
-  _Cohesion score 0.12681159420289856 - nodes in this community are weakly interconnected._
-- **Why does `MetricsTracker` connect `MetricsTracker` to `.forward_chat_with_cloud_fallback`, `upstream.rs`, `Router`, `SessionAffinityTracker`, `main.rs`?**
-  _High betweenness centrality (0.094) - this node is a cross-community bridge._
+  _Cohesion score 0.14761904761904762 - nodes in this community are weakly interconnected._
+- **Why does `MetricsTracker` connect `MetricsTracker` to `main.rs`, `upstream.rs`, `.forward_chat_with_cloud_fallback`, `SessionAffinityTracker`?**
+  _High betweenness centrality (0.096) - this node is a cross-community bridge._
 - **Are the 8 inferred relationships involving `Config` (e.g. with `CondenserConfig` and `CloudConfig`) actually correct?**
   _`Config` has 8 INFERRED edges - model-reasoned connections that need verification._
 - **Should `MetricsTracker` be split into smaller, more focused modules?**

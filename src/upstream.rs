@@ -173,6 +173,7 @@ impl UpstreamClient {
         cache: Arc<ResponseCache>,
         affinity_tracker: Arc<crate::affinity::SessionAffinityTracker>,
     ) -> Self {
+        let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
         let client = Client::builder()
             .pool_idle_timeout(std::time::Duration::from_secs(60))
             .pool_max_idle_per_host(10)

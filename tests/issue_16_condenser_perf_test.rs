@@ -389,6 +389,7 @@ async fn test_ac3_x_ferry_condense_false_and_cloud_target_exemptions() {
         .expect("Failed to spawn ferry binary");
     let _guard = ChildGuard(child);
 
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     let client = reqwest::Client::new();
     let health_url = format!("http://{ferry_bind}/health");
     let mut ready = false;
@@ -581,6 +582,7 @@ async fn test_ac3_x_ferry_condense_false_bypasses_adaptive_squeeze() {
         .expect("Failed to spawn ferry binary");
     let _guard = ChildGuard(child);
 
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     let client = reqwest::Client::new();
     let health_url = format!("http://{ferry_bind}/health");
     let mut ready = false;
